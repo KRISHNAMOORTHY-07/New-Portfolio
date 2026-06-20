@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Dashboard</title>
+<link rel="stylesheet" href="css/admin.css">
+</head>
+<body class="admin-body">
+
+<header class="admin-header">
+  <a href="../index.html" class="auth-logo">&lt;KM/&gt;</a>
+  <span class="admin-welcome" id="adminWelcome">&nbsp;</span>
+  <a href="#" class="btn btn-ghost btn-small" id="logoutBtn">Log out</a>
+</header>
+
+<main class="admin-main">
+
+  <nav class="admin-tabs" id="adminTabs">
+    <button class="admin-tab active" data-tab="projects">Projects</button>
+    <button class="admin-tab" data-tab="skills">Skills</button>
+    <button class="admin-tab" data-tab="messages">Messages</button>
+  </nav>
+
+  <!-- PROJECTS TAB -->
+  <section class="admin-panel active" id="panel-projects">
+    <div class="admin-panel-head">
+      <h2>Projects</h2>
+      <button class="btn btn-primary btn-small" id="addProjectBtn">+ Add Project</button>
+    </div>
+    <div class="admin-table-wrap">
+      <table class="admin-table" id="projectsTable">
+        <thead>
+          <tr><th>Title</th><th>Category</th><th>Tags</th><th>Featured</th><th>Order</th><th></th></tr>
+        </thead>
+        <tbody><tr><td colspan="6" class="admin-loading">Loading…</td></tr></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- SKILLS TAB -->
+  <section class="admin-panel" id="panel-skills">
+    <div class="admin-panel-head">
+      <h2>Skills</h2>
+      <button class="btn btn-primary btn-small" id="addSkillBtn">+ Add Skill</button>
+    </div>
+    <div class="admin-table-wrap">
+      <table class="admin-table" id="skillsTable">
+        <thead>
+          <tr><th>Category</th><th>Name</th><th>Level</th><th>Order</th><th></th></tr>
+        </thead>
+        <tbody><tr><td colspan="5" class="admin-loading">Loading…</td></tr></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- MESSAGES TAB -->
+  <section class="admin-panel" id="panel-messages">
+    <div class="admin-panel-head">
+      <h2>Contact Messages</h2>
+    </div>
+    <div class="admin-table-wrap">
+      <table class="admin-table" id="messagesTable">
+        <thead>
+          <tr><th>From</th><th>Subject</th><th>Message</th><th>Received</th><th></th></tr>
+        </thead>
+        <tbody><tr><td colspan="5" class="admin-loading">Loading…</td></tr></tbody>
+      </table>
+    </div>
+  </section>
+
+</main>
+
+<!-- Shared modal for add/edit project & skill -->
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal-box">
+    <div class="modal-head">
+      <h3 id="modalTitle">Add Project</h3>
+      <button class="modal-close" id="modalClose" aria-label="Close">&times;</button>
+    </div>
+    <form id="modalForm">
+      <input type="hidden" id="modalId" value="">
+      <div id="modalFields"></div>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-ghost btn-small" id="modalCancel">Cancel</button>
+        <button type="submit" class="btn btn-primary btn-small">Save</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div class="toast" id="adminToast" role="status" aria-live="polite"></div>
+
+<script src="js/admin.js"></script>
+</body>
+</html>

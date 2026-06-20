@@ -1,0 +1,120 @@
+/* =====================================================
+   ADMIN PANEL STYLESHEET
+   ===================================================== */
+
+:root{
+  --bg: #0b0f13;
+  --surface: #131a21;
+  --surface-2: #1a2330;
+  --border: rgba(255,255,255,.08);
+  --border-strong: rgba(255,255,255,.16);
+  --text: #eef3f5;
+  --text-dim: #9fb1ba;
+  --text-faint: #647179;
+  --accent: #f2a93b;
+  --mint: #5eead4;
+  --coral: #ff6b6b;
+  --r-s: 8px;
+  --r-m: 14px;
+}
+
+*,*::before,*::after{ box-sizing:border-box; margin:0; padding:0; }
+body{ font-family:'Inter',system-ui,sans-serif; background:var(--bg); color:var(--text); }
+a{ color:inherit; text-decoration:none; }
+button{ font-family:inherit; cursor:pointer; border:none; background:none; color:inherit; }
+input,select,textarea{ font-family:inherit; font-size:.95rem; color:var(--text); }
+table{ border-collapse:collapse; width:100%; }
+
+.btn{
+  display:inline-flex; align-items:center; justify-content:center; gap:6px;
+  padding:12px 22px; border-radius:var(--r-s); font-weight:600; font-size:.9rem;
+  transition:transform .25s, box-shadow .25s, border-color .25s, color .25s;
+}
+.btn-primary{ background:var(--accent); color:#1a1305; }
+.btn-primary:hover{ transform:translateY(-1px); }
+.btn-ghost{ border:1px solid var(--border-strong); color:var(--text); }
+.btn-ghost:hover{ border-color:var(--accent); color:var(--accent); }
+.btn-small{ padding:9px 16px; font-size:.82rem; }
+.btn-block{ width:100%; }
+.btn-danger{ color:var(--coral); border:1px solid rgba(255,107,107,.4); }
+.btn-danger:hover{ background:rgba(255,107,107,.1); }
+
+/* ---------- Auth pages (login / setup) ---------- */
+.admin-auth-body{ min-height:100vh; display:flex; align-items:center; justify-content:center; padding:20px; }
+.auth-card{
+  width:100%; max-width:380px; background:var(--surface); border:1px solid var(--border);
+  border-radius:var(--r-m); padding:40px 32px; text-align:center;
+}
+.auth-logo{ font-family:'JetBrains Mono',monospace; color:var(--accent); font-size:1.2rem; margin-bottom:18px; display:inline-block; }
+.auth-card h1{ font-size:1.4rem; margin-bottom:8px; }
+.auth-sub{ color:var(--text-dim); font-size:.88rem; margin-bottom:24px; }
+.auth-error{ background:rgba(255,107,107,.1); border:1px solid rgba(255,107,107,.3); color:var(--coral); padding:10px 14px; border-radius:var(--r-s); font-size:.85rem; margin-bottom:18px; }
+.auth-warning{ background:rgba(242,169,59,.1); border:1px solid rgba(242,169,59,.3); color:var(--accent); padding:10px 14px; border-radius:var(--r-s); font-size:.82rem; margin-bottom:18px; }
+.auth-form{ text-align:left; }
+.auth-back{ display:inline-block; margin-top:20px; font-size:.84rem; color:var(--text-faint); }
+.auth-back:hover{ color:var(--accent); }
+
+.form-group{ margin-bottom:16px; text-align:left; }
+.form-group label{ display:block; font-size:.8rem; color:var(--text-dim); margin-bottom:6px; }
+.form-group input, .form-group select, .form-group textarea{
+  width:100%; padding:11px 14px; background:var(--surface-2); border:1px solid var(--border); border-radius:var(--r-s);
+}
+.form-group input:focus, .form-group select:focus, .form-group textarea:focus{ outline:none; border-color:var(--accent); }
+
+/* ---------- Dashboard shell ---------- */
+.admin-header{
+  display:flex; align-items:center; gap:18px; padding:18px 28px; border-bottom:1px solid var(--border);
+}
+.admin-welcome{ margin-left:auto; color:var(--text-dim); font-size:.9rem; }
+.admin-main{ padding:32px 28px; max-width:1100px; margin:0 auto; }
+
+.admin-tabs{ display:flex; gap:10px; margin-bottom:28px; border-bottom:1px solid var(--border); }
+.admin-tab{
+  padding:12px 18px; font-size:.92rem; color:var(--text-dim); border-bottom:2px solid transparent; margin-bottom:-1px;
+}
+.admin-tab.active{ color:var(--accent); border-bottom-color:var(--accent); }
+
+.admin-panel{ display:none; }
+.admin-panel.active{ display:block; }
+.admin-panel-head{ display:flex; align-items:center; justify-content:space-between; margin-bottom:18px; }
+.admin-panel-head h2{ font-size:1.2rem; }
+
+.admin-table-wrap{ background:var(--surface); border:1px solid var(--border); border-radius:var(--r-m); overflow-x:auto; }
+.admin-table th, .admin-table td{ padding:14px 18px; text-align:left; font-size:.88rem; border-bottom:1px solid var(--border); white-space:nowrap; }
+.admin-table th{ color:var(--text-faint); font-weight:600; font-size:.76rem; text-transform:uppercase; letter-spacing:.04em; }
+.admin-table tr:last-child td{ border-bottom:none; }
+.admin-table td.wrap{ white-space:normal; max-width:280px; }
+.admin-loading{ text-align:center; color:var(--text-faint); padding:30px !important; }
+.row-actions{ display:flex; gap:8px; }
+.row-actions button{ font-size:.78rem; padding:6px 12px; border-radius:6px; border:1px solid var(--border-strong); }
+.row-actions button:hover{ border-color:var(--accent); color:var(--accent); }
+.row-actions button.delete:hover{ border-color:var(--coral); color:var(--coral); }
+.tag-pill{ display:inline-block; font-size:.72rem; padding:2px 8px; border-radius:20px; background:var(--surface-2); color:var(--mint); margin-right:4px; }
+.badge{ font-size:.72rem; padding:3px 10px; border-radius:20px; background:rgba(94,234,212,.12); color:var(--mint); }
+
+/* ---------- Modal ---------- */
+.modal-overlay{
+  position:fixed; inset:0; background:rgba(0,0,0,.6); display:none; align-items:center; justify-content:center;
+  padding:20px; z-index:1000;
+}
+.modal-overlay.open{ display:flex; }
+.modal-box{ width:100%; max-width:480px; background:var(--surface); border:1px solid var(--border); border-radius:var(--r-m); padding:26px; max-height:90vh; overflow-y:auto; }
+.modal-head{ display:flex; align-items:center; justify-content:space-between; margin-bottom:18px; }
+.modal-head h3{ font-size:1.1rem; }
+.modal-close{ font-size:1.4rem; color:var(--text-faint); line-height:1; }
+.modal-close:hover{ color:var(--coral); }
+.modal-actions{ display:flex; justify-content:flex-end; gap:10px; margin-top:6px; }
+
+/* ---------- Toast ---------- */
+.toast{
+  position:fixed; bottom:24px; left:24px; background:var(--surface); border:1px solid var(--border);
+  border-left:3px solid var(--mint); padding:14px 20px; border-radius:8px; font-size:.86rem;
+  transform:translateY(20px); opacity:0; transition:all .3s; max-width:320px; z-index:1100;
+}
+.toast.show{ transform:translateY(0); opacity:1; }
+.toast.error{ border-left-color:var(--coral); }
+
+@media (max-width:680px){
+  .admin-main{ padding:24px 16px; }
+  .admin-header{ padding:16px; }
+}

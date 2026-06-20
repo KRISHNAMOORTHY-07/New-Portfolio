@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Login</title>
+<link rel="stylesheet" href="css/admin.css">
+</head>
+<body class="admin-auth-body">
+  <div class="auth-card">
+    <p class="auth-logo">&lt;KM/&gt;</p>
+    <h1>Admin login</h1>
+    <p class="auth-sub">Manage your projects and skills.</p>
+
+    <p class="auth-error" id="authError" style="display:none;"></p>
+
+    <form class="auth-form" id="loginForm">
+      <div class="form-group">
+        <label for="username">Username</label>
+        <input type="text" id="username" name="username" required autofocus>
+      </div>
+      <div class="form-group">
+        <label for="password">Password</label>
+        <input type="password" id="password" name="password" required>
+      </div>
+      <button type="submit" class="btn btn-primary btn-block" id="loginBtn">Log in</button>
+    </form>
+
+    <a class="auth-back" href="../index.html">&larr; Back to site</a>
+  </div>
+
+<script>
+(() => {
+  'use strict';
+  const form = document.getElementById('loginForm');
+  const errorEl = document.getElementById('authError');
+  const btn = document.getElementById('loginBtn');
+
+  // If already logged in, skip straight to the dashboard.
+  fetch('/api/auth/me', { credentials: 'same-origin' })
+    .then(res => { if (res.ok) window.location.href = 'dashboard.html'; })
+    .catch(() => {});
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    errorEl.style.display = 'none';
+    btn.disabled = true;
+
+    const username = document.getElementById('username').value.trim();
+    const password = document.getElementById('password').value;
+
+    try {
+      const res = await fetch('/api/auth/login', {
+        method: 'POST',
+        credentials: 'same-origin',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ username, password }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(data.error || 'Incorrect username or password.');
+      window.location.href = 'dashboard.html';
+    } catch (err) {
+      errorEl.textContent = err.message;
+      errorEl.style.display = 'block';
+      btn.disabled = false;
+    }
+  });
+})();
+</script>
+</body>
+</html>

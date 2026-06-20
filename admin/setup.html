@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Setup</title>
+<link rel="stylesheet" href="css/admin.css">
+</head>
+<body class="admin-auth-body">
+  <div class="auth-card">
+    <p class="auth-logo">&lt;KM/&gt;</p>
+
+    <div id="setupDone" style="display:none;">
+      <h1 id="setupDoneTitle">Setup complete</h1>
+      <p class="auth-sub" id="setupDoneSub">Your admin account has been created.</p>
+      <a class="btn btn-primary btn-block" href="login.html">Go to login</a>
+    </div>
+
+    <div id="setupForm">
+      <h1>Create admin account</h1>
+      <p class="auth-sub">This runs once. It won't show again after an account exists.</p>
+
+      <p class="auth-error" id="authError" style="display:none;"></p>
+
+      <form class="auth-form" id="setupFormEl">
+        <div class="form-group">
+          <label for="username">Username</label>
+          <input type="text" id="username" name="username" required minlength="3">
+        </div>
+        <div class="form-group">
+          <label for="password">Password</label>
+          <input type="password" id="password" name="password" required minlength="8">
+        </div>
+        <div class="form-group">
+          <label for="confirm">Confirm password</label>
+          <input type="password" id="confirm" name="confirm" required minlength="8">
+        </div>
+        <button type="submit" class="btn btn-primary btn-block" id="setupBtn">Create account</button>
+      </form>
+    </div>
+  </div>
+
+<script>
+(() => {
+  'use strict';
+  const setupDone = document.getElementById('setupDone');
+  const setupForm = document.getElementById('setupForm');
+  const setupDoneTitle = document.getElementById('setupDoneTitle');
+  const setupDoneSub = document.getElementById('setupDoneSub');
+  const errorEl = document.getElementById('authError');
+  const btn = document.getElementById('setupBtn');
+
+  function showDone(justCreated) {
+    setupForm.style.display = 'none';
+    setupDone.style.display = 'block';
+    setupDoneTitle.textContent = justCreated ? 'Setup complete' : 'Setup already done';
+    setupDoneSub.textContent = justCreated
+      ? 'Your admin account has been created.'
+      : 'An admin account already exists for this site.';
+  }
+
+  // Check whether an admin already exists before showing the form.
+  fetch('/api/auth/setup', { credentials: 'same-origin' })
+    .then(res => res.json())
+    .then(data => { if (data.exists) showDone(false); })
+    .catch(() => {});
+
+  document.getElementById('setupFormEl').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    errorEl.style.display = 'none';
+    btn.disabled = true;
+
+    const username = document.getElementById('username').value.trim();
+    const password = document.getElementById('password').value;
+    const confirm = document.getElementById('confirm').value;
+
+    try {
+      const res = await fetch('/api/auth/setup', {
+        method: 'POST',
+        credentials: 'same-origin',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ username, password, confirm }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(data.error || 'Could not create the admin account.');
+      showDone(true);
+    } catch (err) {
+      errorEl.textContent = err.message;
+      errorEl.style.display = 'block';
+      btn.disabled = false;
+    }
+  });
+})();
+</script>
+</body>
+</html>

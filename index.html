@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Krishnamoorthy M — Full Stack Developer</title>
+<meta name="description" content="Portfolio of Krishnamoorthy M, Full Stack Developer specializing in web applications, UI/UX and database-driven systems.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- Custom cursor dot (decorative, disabled on touch) -->
+<div class="cursor-dot" aria-hidden="true"></div>
+
+<!-- Scroll progress bar -->
+<div class="scroll-progress" aria-hidden="true"><span id="scrollBar"></span></div>
+
+<!-- ===== NAVIGATION ===== -->
+<header class="site-header" id="siteHeader">
+  <nav class="navbar container">
+    <a href="#home" class="logo" aria-label="Krishnamoorthy M home">&lt;KM<span class="logo-blink">/</span>&gt;</a>
+
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#home" class="nav-link active" data-link>Home</a></li>
+      <li><a href="#about" class="nav-link" data-link>About</a></li>
+      <li><a href="#skills" class="nav-link" data-link>Skills</a></li>
+      <li><a href="#services" class="nav-link" data-link>Services</a></li>
+      <li><a href="#projects" class="nav-link" data-link>Projects</a></li>
+      <li><a href="#experience" class="nav-link" data-link>Experience</a></li>
+      <li><a href="#contact" class="nav-link" data-link>Contact</a></li>
+    </ul>
+
+    <a href="#contact" class="btn btn-small btn-primary nav-cta">Let's Talk</a>
+
+    <button class="hamburger" id="hamburger" aria-label="Toggle menu" aria-expanded="false" aria-controls="navLinks">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+</header>
+
+<main>
+
+  <!-- ===== HERO ===== -->
+  <section class="hero" id="home">
+    <div class="hero-grid" aria-hidden="true"></div>
+    <div class="container hero-inner">
+
+      <div class="hero-copy" data-reveal>
+        <p class="eyebrow"><span class="dot-live"></span> Available for freelance &amp; full-time roles</p>
+        <h1 class="hero-title">
+          Hi, I'm <span class="hero-name">Krishnamoorthy M</span><br>
+          I build <span class="hero-cycle" id="heroCycle">web applications</span>
+        </h1>
+        <p class="hero-sub">
+          A full-stack developer who designs clean interfaces, writes reliable backend logic,
+          and ships products end-to-end — from database schema to the final pixel.
+        </p>
+        <div class="hero-actions">
+          <a href="#projects" class="btn btn-primary">View My Work</a>
+          <a href="assets/Krishnamoorthy-M-Resume.pdf" class="btn btn-ghost" download>
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m0 0l-4-4m4 4l4-4M5 21h14"/></svg>
+            Download CV
+          </a>
+        </div>
+
+        <div class="hero-social">
+          <a href="https://www.linkedin.com/in/krishnamoorthy-m-986842192/" target="_blank" rel="noopener" aria-label="LinkedIn">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M4.98 3.5C4.98 4.6 4.1 5.5 3 5.5S1 4.6 1 3.5 1.9 1.5 3 1.5s1.98.9 1.98 2zM1.5 8.25h3V22h-3V8.25zM8.5 8.25h2.88v1.87h.04c.4-.76 1.39-1.87 3.04-1.87 3.25 0 3.85 2.14 3.85 4.93V22h-3v-6.83c0-1.63-.03-3.72-2.27-3.72-2.27 0-2.62 1.78-2.62 3.6V22h-3V8.25z"/></svg>
+          </a>
+          <a href="https://github.com/" target="_blank" rel="noopener" aria-label="GitHub">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M12 1.5a10.5 10.5 0 0 0-3.32 20.47c.53.1.72-.23.72-.51v-1.98c-2.94.64-3.56-1.27-3.56-1.27-.48-1.22-1.17-1.55-1.17-1.55-.96-.65.07-.64.07-.64 1.06.07 1.62 1.09 1.62 1.09.94 1.61 2.46 1.15 3.06.88.1-.69.37-1.15.67-1.41-2.35-.27-4.82-1.17-4.82-5.22 0-1.15.41-2.1 1.09-2.84-.11-.27-.47-1.36.1-2.83 0 0 .89-.29 2.92 1.09a10.1 10.1 0 0 1 5.32 0c2.03-1.38 2.92-1.09 2.92-1.09.57 1.47.21 2.56.1 2.83.68.74 1.09 1.69 1.09 2.84 0 4.06-2.48 4.95-4.84 5.21.38.33.71.97.71 1.96v2.9c0 .28.19.62.73.51A10.5 10.5 0 0 0 12 1.5z"/></svg>
+          </a>
+          <a href="mailto:hello@krishnamoorthy.dev" aria-label="Email">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 5h18v14H3V5zm0 0l9 7 9-7"/></svg>
+          </a>
+          <a href="https://twitter.com/" target="_blank" rel="noopener" aria-label="Twitter / X">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M22 5.9c-.7.32-1.46.54-2.25.64a3.9 3.9 0 0 0 1.71-2.16 7.7 7.7 0 0 1-2.49.96 3.9 3.9 0 0 0-6.66 3.56A11.1 11.1 0 0 1 3.96 4.6a3.9 3.9 0 0 0 1.21 5.2 3.9 3.9 0 0 1-1.77-.49 3.9 3.9 0 0 0 3.13 3.86 3.9 3.9 0 0 1-1.76.07 3.9 3.9 0 0 0 3.64 2.7A7.8 7.8 0 0 1 2 17.54a11 11 0 0 0 5.96 1.75c7.15 0 11.06-5.93 11.06-11.07 0-.17 0-.34-.01-.5A7.9 7.9 0 0 0 22 5.9z"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <div class="hero-visual" data-reveal>
+        <div class="code-window">
+          <div class="code-window-bar">
+            <span class="code-dot red"></span><span class="code-dot yellow"></span><span class="code-dot green"></span>
+            <span class="code-filename">profile.json</span>
+          </div>
+          <pre class="code-body"><code><span class="tok-punc">{</span>
+  <span class="tok-key">"name"</span><span class="tok-punc">:</span> <span class="tok-str">"Krishnamoorthy M"</span><span class="tok-punc">,</span>
+  <span class="tok-key">"role"</span><span class="tok-punc">:</span> <span class="tok-str">"Full Stack Developer"</span><span class="tok-punc">,</span>
+  <span class="tok-key">"location"</span><span class="tok-punc">:</span> <span class="tok-str">"Bengaluru, IN"</span><span class="tok-punc">,</span>
+  <span class="tok-key">"stack"</span><span class="tok-punc">:</span> <span class="tok-punc">[</span><span class="tok-str">"JS"</span><span class="tok-punc">,</span> <span class="tok-str">"PHP"</span><span class="tok-punc">,</span> <span class="tok-str">"SQL"</span><span class="tok-punc">]</span><span class="tok-punc">,</span>
+  <span class="tok-key">"status"</span><span class="tok-punc">:</span> <span class="tok-str">"open_to_work"</span><span class="tok-punc">,</span>
+  <span class="tok-key">"coffee"</span><span class="tok-punc">:</span> <span class="tok-num">true</span>
+<span class="tok-punc">}</span><span class="code-cursor">&nbsp;</span></code></pre>
+        </div>
+        <div class="float-card float-card-1">
+          <strong id="statYears">3+</strong><span>Years Experience</span>
+        </div>
+        <div class="float-card float-card-2">
+          <strong id="statProjects">20+</strong><span>Projects Shipped</span>
+        </div>
+      </div>
+
+    </div>
+    <a href="#about" class="scroll-cue" aria-label="Scroll to about section">
+      <span></span>
+    </a>
+  </section>
+
+  <!-- ===== ABOUT ===== -->
+  <section class="about" id="about">
+    <div class="container section-grid">
+      <div class="about-visual" data-reveal>
+        <div class="avatar-frame">
+          <div class="avatar-initials">KM</div>
+          <div class="avatar-ring"></div>
+        </div>
+      </div>
+
+      <div class="about-copy" data-reveal>
+        <p class="section-eyebrow">01 — About Me</p>
+        <h2 class="section-title">Turning ideas into reliable, good-looking software.</h2>
+        <p class="section-text">
+          I'm a full-stack developer focused on building products that feel as good as they
+          work — fast interfaces, sensible data models, and code that's easy to hand off.
+          I enjoy the whole pipeline: wireframes, component design, API design, and the
+          database schema underneath it all.
+        </p>
+        <p class="section-text">
+          Outside of client work, I spend time exploring new front-end patterns, contributing
+          to small open-source tools, and mentoring junior developers on writing cleaner code.
+        </p>
+
+        <div class="about-stats">
+          <div class="about-stat"><strong>3+</strong><span>Years experience</span></div>
+          <div class="about-stat"><strong>20+</strong><span>Projects completed</span></div>
+          <div class="about-stat"><strong>15+</strong><span>Happy clients</span></div>
+          <div class="about-stat"><strong>8</strong><span>Core technologies</span></div>
+        </div>
+
+        <a href="#contact" class="btn btn-primary">Get In Touch</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SKILLS ===== -->
+  <section class="skills" id="skills">
+    <div class="container">
+      <p class="section-eyebrow center">02 — Skills</p>
+      <h2 class="section-title center">What I work with</h2>
+      <p class="section-text center muted-text">
+        Loaded dynamically from the database below — update it any time from the admin panel,
+        no code changes required.
+      </p>
+
+      <div class="skills-grid" id="skillsGrid" data-reveal>
+        <!-- JS injects skill categories here -->
+        <p class="loading-text">Loading skills…</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SERVICES ===== -->
+  <section class="services" id="services">
+    <div class="container">
+      <p class="section-eyebrow center">03 — Services</p>
+      <h2 class="section-title center">What I can do for you</h2>
+
+      <div class="services-grid">
+        <article class="service-card" data-reveal>
+          <div class="service-icon">
+            <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M16 18l6-6-6-6M8 6l-6 6 6 6"/></svg>
+          </div>
+          <h3>Web Development</h3>
+          <p>Responsive, accessible websites and web apps built with clean, maintainable code.</p>
+        </article>
+
+        <article class="service-card" data-reveal>
+          <div class="service-icon">
+            <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
+          </div>
+          <h3>UI / UX Design</h3>
+          <p>Interfaces designed around how people actually use them — clear, fast, and friendly.</p>
+        </article>
+
+        <article class="service-card" data-reveal>
+          <div class="service-icon">
+            <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.66 3.58 3 8 3s8-1.34 8-3V5M4 12c0 1.66 3.58 3 8 3s8-1.34 8-3"/></svg>
+          </div>
+          <h3>Database Design</h3>
+          <p>Schemas and queries that stay fast and sane as your data and traffic grow.</p>
+        </article>
+
+        <article class="service-card" data-reveal>
+          <div class="service-icon">
+            <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2l3 7h7l-5.5 4.5L18 21l-6-4-6 4 1.5-7.5L2 9h7z"/></svg>
+          </div>
+          <h3>Performance &amp; SEO</h3>
+          <p>Optimized assets, semantic markup, and load times that keep visitors around.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== PROJECTS ===== -->
+  <section class="projects" id="projects">
+    <div class="container">
+      <p class="section-eyebrow center">04 — Projects</p>
+      <h2 class="section-title center">Selected work</h2>
+
+      <div class="filter-bar" id="filterBar" role="tablist" aria-label="Filter projects by category">
+        <button class="filter-btn active" data-filter="all" role="tab" aria-selected="true">All</button>
+        <button class="filter-btn" data-filter="web" role="tab" aria-selected="false">Web Apps</button>
+        <button class="filter-btn" data-filter="design" role="tab" aria-selected="false">UI / UX</button>
+        <button class="filter-btn" data-filter="api" role="tab" aria-selected="false">APIs &amp; Backend</button>
+      </div>
+
+      <div class="projects-grid" id="projectsGrid">
+        <p class="loading-text">Loading projects…</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== EXPERIENCE ===== -->
+  <section class="experience" id="experience">
+    <div class="container">
+      <p class="section-eyebrow center">05 — Experience</p>
+      <h2 class="section-title center">Where I've worked</h2>
+
+      <div class="timeline">
+        <div class="timeline-item" data-reveal>
+          <div class="timeline-dot"></div>
+          <div class="timeline-content">
+            <span class="timeline-year">2023 — Present</span>
+            <h3>Full Stack Developer · Freelance / Contract</h3>
+            <p>Designing and building web applications end-to-end for clients across e-commerce, education and SaaS, covering front-end builds, REST APIs and MySQL data layers.</p>
+          </div>
+        </div>
+
+        <div class="timeline-item" data-reveal>
+          <div class="timeline-dot"></div>
+          <div class="timeline-content">
+            <span class="timeline-year">2021 — 2023</span>
+            <h3>Software Developer · Product Team</h3>
+            <p>Owned feature delivery for internal dashboards, improved page load times by 40%, and introduced reusable component patterns adopted across the team.</p>
+          </div>
+        </div>
+
+        <div class="timeline-item" data-reveal>
+          <div class="timeline-dot"></div>
+          <div class="timeline-content">
+            <span class="timeline-year">2020 — 2021</span>
+            <h3>Junior Developer · Web Team</h3>
+            <p>Started out building and maintaining marketing pages, then moved into full feature work as confidence with the stack grew.</p>
+          </div>
+        </div>
+
+        <div class="timeline-item" data-reveal>
+          <div class="timeline-dot"></div>
+          <div class="timeline-content">
+            <span class="timeline-year">2016 — 2020</span>
+            <h3>B.E. Computer Science · Engineering College</h3>
+            <p>Graduated with a focus on data structures, databases and web technologies; final-year project on a campus management system.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== TESTIMONIALS ===== -->
+  <section class="testimonials" id="testimonials">
+    <div class="container">
+      <p class="section-eyebrow center">06 — Testimonials</p>
+      <h2 class="section-title center">What clients say</h2>
+
+      <div class="testimonial-slider">
+        <button class="t-arrow t-prev" id="tPrev" aria-label="Previous testimonial">‹</button>
+
+        <div class="testimonial-track" id="testimonialTrack">
+          <article class="testimonial-card active">
+            <p class="t-quote">"Krishnamoorthy turned a vague brief into a working product faster than we expected, and kept the codebase clean enough for our own team to extend it."</p>
+            <div class="t-author"><span class="t-avatar">RA</span><div><strong>Riya A.</strong><span>Product Manager</span></div></div>
+          </article>
+          <article class="testimonial-card">
+            <p class="t-quote">"Great communication throughout the project. He flagged a couple of database design issues early that saved us real headaches later."</p>
+            <div class="t-author"><span class="t-avatar">SK</span><div><strong>Suresh K.</strong><span>Startup Founder</span></div></div>
+          </article>
+          <article class="testimonial-card">
+            <p class="t-quote">"The redesigned dashboard he built is noticeably faster and our support tickets about confusing UI dropped to almost zero."</p>
+            <div class="t-author"><span class="t-avatar">NP</span><div><strong>Neha P.</strong><span>Operations Lead</span></div></div>
+          </article>
+        </div>
+
+        <button class="t-arrow t-next" id="tNext" aria-label="Next testimonial">›</button>
+      </div>
+      <div class="t-dots" id="tDots"></div>
+    </div>
+  </section>
+
+  <!-- ===== CONTACT ===== -->
+  <section class="contact" id="contact">
+    <div class="container section-grid">
+      <div class="contact-info" data-reveal>
+        <p class="section-eyebrow">07 — Contact</p>
+        <h2 class="section-title">Let's build something useful.</h2>
+        <p class="section-text">
+          Have a project in mind, a role to discuss, or just a question about how something
+          on this site was built? My inbox is open.
+        </p>
+
+        <ul class="contact-list">
+          <li>
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 5h18v14H3V5zm0 0l9 7 9-7"/></svg>
+            <a href="mailto:hello@krishnamoorthy.dev">hello@krishnamoorthy.dev</a>
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.68 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.32 1.85.55 2.81.68A2 2 0 0 1 22 16.92z"/></svg>
+            <a href="tel:+910000000000">+91 00000 00000</a>
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 1 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            <span>Bengaluru, Karnataka, India</span>
+          </li>
+        </ul>
+
+        <div class="hero-social contact-social">
+          <a href="https://www.linkedin.com/in/krishnamoorthy-m-986842192/" target="_blank" rel="noopener" aria-label="LinkedIn">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M4.98 3.5C4.98 4.6 4.1 5.5 3 5.5S1 4.6 1 3.5 1.9 1.5 3 1.5s1.98.9 1.98 2zM1.5 8.25h3V22h-3V8.25zM8.5 8.25h2.88v1.87h.04c.4-.76 1.39-1.87 3.04-1.87 3.25 0 3.85 2.14 3.85 4.93V22h-3v-6.83c0-1.63-.03-3.72-2.27-3.72-2.27 0-2.62 1.78-2.62 3.6V22h-3V8.25z"/></svg>
+          </a>
+          <a href="https://github.com/" target="_blank" rel="noopener" aria-label="GitHub">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M12 1.5a10.5 10.5 0 0 0-3.32 20.47c.53.1.72-.23.72-.51v-1.98c-2.94.64-3.56-1.27-3.56-1.27-.48-1.22-1.17-1.55-1.17-1.55-.96-.65.07-.64.07-.64 1.06.07 1.62 1.09 1.62 1.09.94 1.61 2.46 1.15 3.06.88.1-.69.37-1.15.67-1.41-2.35-.27-4.82-1.17-4.82-5.22 0-1.15.41-2.1 1.09-2.84-.11-.27-.47-1.36.1-2.83 0 0 .89-.29 2.92 1.09a10.1 10.1 0 0 1 5.32 0c2.03-1.38 2.92-1.09 2.92-1.09.57 1.47.21 2.56.1 2.83.68.74 1.09 1.69 1.09 2.84 0 4.06-2.48 4.95-4.84 5.21.38.33.71.97.71 1.96v2.9c0 .28.19.62.73.51A10.5 10.5 0 0 0 12 1.5z"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <form class="contact-form" id="contactForm" data-reveal novalidate>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="cfName">Your name</label>
+            <input type="text" id="cfName" name="name" placeholder="Jane Doe" required>
+            <span class="form-error" data-error-for="cfName"></span>
+          </div>
+          <div class="form-group">
+            <label for="cfEmail">Email address</label>
+            <input type="email" id="cfEmail" name="email" placeholder="jane@email.com" required>
+            <span class="form-error" data-error-for="cfEmail"></span>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="cfSubject">Subject</label>
+          <input type="text" id="cfSubject" name="subject" placeholder="Project enquiry" required>
+          <span class="form-error" data-error-for="cfSubject"></span>
+        </div>
+        <div class="form-group">
+          <label for="cfMessage">Message</label>
+          <textarea id="cfMessage" name="message" rows="5" placeholder="Tell me a bit about what you need…" required></textarea>
+          <span class="form-error" data-error-for="cfMessage"></span>
+        </div>
+        <button type="submit" class="btn btn-primary btn-block" id="contactSubmit">
+          <span class="btn-label">Send Message</span>
+        </button>
+        <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </section>
+
+</main>
+
+<!-- ===== FOOTER ===== -->
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <a href="#home" class="logo">&lt;KM/&gt;</a>
+    <ul class="footer-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#contact">Contact</a></li>
+      <li><a href="admin/login.html">Admin</a></li>
+    </ul>
+    <p class="footer-copy">© <span id="year"></span> Krishnamoorthy M. Built from scratch, line by line.</p>
+  </div>
+</footer>
+
+<button class="back-to-top" id="backToTop" aria-label="Back to top">
+  <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+</button>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="js/main.js"></script>
+</body>
+</html>
